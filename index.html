@@ -74,13 +74,51 @@ section{padding:48px 0}
 .contact .ig a{font:500 19px "Instrument Sans",sans-serif;text-decoration-thickness:3px;text-underline-offset:4px}
 footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
 @media (max-width:800px){.piece{grid-template-columns:1fr;gap:28px;padding:20px}.hero{padding:48px 22px}.commission{padding:28px 20px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,320px));gap:32px}
+.card{font:inherit;color:inherit;text-align:left;background:var(--paper);border:2px solid var(--ink);padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.card:hover{box-shadow:6px 6px 0 var(--orange)}
+.card .stage{aspect-ratio:4/5;margin-bottom:8px}
+.ctitle{font:700 26px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.cmeta{display:flex;gap:10px;align-items:center;color:var(--muted)}
+.cview{font-weight:500;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:4px}
+dialog{width:min(1000px,94vw);max-height:92vh;overflow:auto;padding:0;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(17,17,17,.65)}
+dialog .piece{border:0}
+.close{position:absolute;top:10px;right:12px;z-index:2;font:400 32px/1 sans-serif;width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:var(--peach);color:#111;cursor:pointer}
+fieldset.opt{border:0;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:8px}
+.opt legend{font:700 15px "Instrument Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:0;margin-bottom:8px}
+.opt label{display:flex;gap:12px;align-items:center;border:2px solid var(--line);padding:8px 14px;cursor:pointer}
+.opt label span{flex:1}
+.opt label b{font-weight:500}
+.opt label:has(input:checked){border-color:var(--ink);background:var(--wall)}
+.opt label.off{border-style:dashed;color:var(--muted);cursor:not-allowed}
+.opt input{accent-color:var(--orange);width:18px;height:18px}
+.total{margin:22px 0 0 !important}
+.total small{color:var(--muted);margin-left:8px}
+[hidden]{display:none !important}
+.cartbtn{font:inherit;background:#111;color:#FFE9DC;border:2px solid #111;border-radius:99px;padding:2px 16px;cursor:pointer}
+.cartbtn:hover{background:var(--orange);color:#111}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:500;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.alt:hover{background:var(--peach);color:#111}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.cbody{padding:36px 32px}
+.line{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.line div{flex:1}
+.rm{width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;font-size:20px;line-height:1}
+.trow{display:flex;justify-content:space-between;gap:16px;padding:6px 0}
+.trow.tot{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;font-size:19px}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;font-weight:500}
+.f input,.f textarea{font:inherit;padding:10px 12px;border:2px solid var(--ink);background:var(--wall);color:var(--ink);border-radius:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <a class="logo" href="#top" id="top">Hidden Gallery</a>
-    <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#commissions">Commissions</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#commissions">Commissions</a><a href="#contact">Contact</a><button type="button" class="cartbtn" id="cartbtn">Cart (<span id="cc">0</span>)</button></nav>
   </header>
 
   <div class="hero">
@@ -90,35 +128,76 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
 
   <section id="work">
     <h2>Work</h2>
-    <article class="piece">
-      <div>
-        <div class="stage"><img id="main" class="flat" src="images/1st-gen.jpg" alt="Wind in the Night: a moonlit sea at night, waves rolling toward a dark rocky shore under a cloudy sky"></div>
-        <div class="thumbs" role="group" aria-label="Choose a view">
-          <button type="button" aria-pressed="true" data-cap="The painting" data-flat="1" aria-label="The painting"><img class="flat" src="images/1st-gen.jpg" alt=""></button>
-          <button type="button" aria-pressed="false" data-cap="In a room (preview)" aria-label="In a room, preview 1"><img src="images/1st-gen-room-1.jpg" alt=""></button>
-          <button type="button" aria-pressed="false" data-cap="In a room (preview)" aria-label="In a room, preview 2"><img src="images/1st-gen-room-2.jpg" alt=""></button>
-        </div>
-        <p class="cap" id="cap">The painting</p>
-      </div>
-      <div>
-        <span class="tag">Available</span> <span class="tag gen">1st Gen</span>
-        <h3>Wind in the Night</h3>
-        <p class="meta">Acrylic on canvas · 20 × 30 cm</p>
-        <span class="price">150 EGP</span>
-        <h4>Prints</h4>
-        <ul class="opts">
-          <li><span>20 × 30 cm print</span><b>70 EGP</b></li>
-          <li><span>40 × 60 cm print</span><b>120 EGP</b></li>
-        </ul>
-        <h4>Optional thin frame</h4>
-        <ul class="frames"><li>Black</li><li class="off">White, soon</li><li class="off">Wood, soon</li></ul>
-        <p class="small">Frames are available in black right now and cost extra.</p>
-        <a class="btn" id="dm" href="https://ig.me/m/hid.den_gallery" target="_blank" rel="noopener">Ask about this painting on Instagram</a>
-        <p class="small" id="dmnote" aria-live="polite"></p>
-        <p class="small">More photos of every painting in real life are on our Instagram page, <a href="https://www.instagram.com/hid.den_gallery/" target="_blank" rel="noopener">@hid.den_gallery</a>.</p>
-      </div>
-    </article>
+    <div class="grid">
+      <button type="button" class="card" id="open" aria-haspopup="dialog">
+        <span class="stage"><img class="flat" src="images/1st-gen.jpg" alt="Wind in the Night: a moonlit sea at night with waves rolling toward a dark rocky shore"></span>
+        <span class="ctitle">Wind in the Night</span>
+        <span class="cmeta"><span class="tag gen">1st Gen</span> <span>From 70 EGP</span></span>
+        <span class="cview">View details →</span>
+      </button>
+    </div>
     <p class="more">More paintings coming soon.</p>
+
+    <dialog id="dlg" aria-labelledby="dtitle">
+      <button type="button" class="close" id="close" aria-label="Close">×</button>
+      <article class="piece">
+        <div>
+          <div class="stage"><img id="main" class="flat" src="images/1st-gen.jpg" alt="Wind in the Night: a moonlit sea at night with waves rolling toward a dark rocky shore"></div>
+          <div class="thumbs" role="group" aria-label="Choose a view">
+            <button type="button" aria-pressed="true" data-cap="The painting" data-flat="1" aria-label="The painting"><img class="flat" src="images/1st-gen.jpg" alt=""></button>
+            <button type="button" aria-pressed="false" data-cap="In a room (preview)" aria-label="In a room, preview 1"><img src="images/1st-gen-room-1.jpg" alt=""></button>
+            <button type="button" aria-pressed="false" data-cap="In a room (preview)" aria-label="In a room, preview 2"><img src="images/1st-gen-room-2.jpg" alt=""></button>
+          </div>
+          <p class="cap" id="cap">The painting</p>
+        </div>
+        <div>
+          <span class="tag">Available</span> <span class="tag gen">1st Gen</span>
+          <h3 id="dtitle">Wind in the Night</h3>
+          <p class="meta">Acrylic on canvas · 20 × 30 cm</p>
+          <fieldset class="opt"><legend>What would you like?</legend>
+            <label><input type="radio" name="ver" data-key="orig" value="the original painting" data-price="150" checked><span>Original painting</span><b>150 EGP</b></label>
+            <label><input type="radio" name="ver" data-key="p20" value="a 20 × 30 cm print" data-price="70"><span>Print, 20 × 30 cm</span><b>70 EGP</b></label>
+            <label><input type="radio" name="ver" data-key="p40" value="a 40 × 60 cm print" data-price="120"><span>Print, 40 × 60 cm</span><b>120 EGP</b></label>
+          </fieldset>
+          <fieldset class="opt"><legend>Thin frame (+200 EGP)</legend>
+            <label><input type="radio" name="frm" value="none" checked><span>None</span></label>
+            <label><input type="radio" name="frm" value="black"><span>Black</span></label>
+            <label class="off"><input type="radio" name="frm" value="white" disabled><span>White</span><b>soon</b></label>
+            <label class="off"><input type="radio" name="frm" value="wood" disabled><span>Wood</span><b>soon</b></label>
+          </fieldset>
+          <p class="total"><span class="price" id="pp">150 EGP</span> <small id="fnote"></small></p>
+          <div class="actions"><button type="button" class="btn" id="add">Add to cart</button><a class="btn alt" id="dm" href="https://ig.me/m/hid.den_gallery" target="_blank" rel="noopener">Ask on Instagram</a></div>
+          <p class="small" id="dmnote" aria-live="polite"></p>
+          <p class="small">More photos of every painting in real life are on our Instagram page, <a href="https://www.instagram.com/hid.den_gallery/" target="_blank" rel="noopener">@hid.den_gallery</a>.</p>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="cdlg" aria-labelledby="ctt">
+      <button type="button" class="close" id="cclose" aria-label="Close">×</button>
+      <div class="cbody">
+        <div id="v-cart"><h3 id="ctt">Your cart</h3><div id="cl"></div><div id="ct"></div>
+          <div class="actions"><button type="button" class="btn alt" id="keep">Keep browsing</button><button type="button" class="btn" id="gocheck">Checkout</button></div></div>
+        <form id="v-form" hidden>
+          <h3>Your details</h3>
+          <p class="small">We deliver across Egypt.</p>
+          <label class="f">Full name<input name="name" required autocomplete="name"></label>
+          <label class="f">Email<input name="email" type="email" required autocomplete="email"></label>
+          <label class="f">Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+          <label class="f">City or governorate<input name="city" required autocomplete="address-level1"></label>
+          <label class="f">Delivery address<textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
+          <label class="f">Notes (optional)<textarea name="notes" rows="2"></textarea></label>
+          <fieldset class="opt"><legend>Payment</legend>
+            <label><input type="radio" name="pay" value="instapay" checked><span>InstaPay (details in your confirmation email)</span></label>
+            <label><input type="radio" name="pay" value="cod"><span>Cash on delivery</span></label>
+          </fieldset>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div id="ct2"></div>
+          <p class="small" id="fstat" aria-live="polite"></p>
+          <div class="actions"><button type="button" class="btn alt" id="back">Back</button><button type="submit" class="btn" id="place">Place order</button></div>
+        </form>
+        <div id="v-done" hidden><h3>Thank you!</h3><p id="dtext"></p><button type="button" class="btn" id="dclose">Close</button></div>
+      </div>
+    </dialog>
   </section>
 
   <section class="about" id="about">
@@ -147,23 +226,68 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
 </div>
 <script>
 (function(){
-  var main=document.getElementById('main'),cap=document.getElementById('cap');
+  var dlg=document.getElementById('dlg'),main=document.getElementById('main'),cap=document.getElementById('cap');
+  document.getElementById('open').addEventListener('click',function(){dlg.showModal();});
+  document.getElementById('close').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
   var btns=document.querySelectorAll('.thumbs button');
-  btns.forEach(function(b){
-    b.addEventListener('click',function(){
-      main.src=b.querySelector('img').src;
-      main.className=b.dataset.flat?'flat':'';
-      cap.textContent=b.dataset.cap;
-      btns.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});
-    });
-  });
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    main.src=b.querySelector('img').src;main.className=b.dataset.flat?'flat':'';cap.textContent=b.dataset.cap;
+    btns.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});
+  });});
+  var pp=document.getElementById('pp'),fn=document.getElementById('fnote');
+  function sel(n){return dlg.querySelector('input[name="'+n+'"]:checked');}
+  function update(){var v=sel('ver'),f=sel('frm');pp.textContent=(+v.dataset.price+(f.value==='none'?0:FRAME_PRICE))+' EGP';fn.textContent=f.value==='none'?'':'includes the frame';}
+  dlg.querySelectorAll('input').forEach(function(i){i.addEventListener('change',update);});
   var dm=document.getElementById('dm'),note=document.getElementById('dmnote');
-  var msg='Hi Hidden Gallery! I’m interested in “Wind in the Night” (1st Gen). Is it still available?';
   dm.addEventListener('click',function(){
+    var v=sel('ver'),f=sel('frm');
+    var msg='Hi Hidden Gallery! I’m interested in “Wind in the Night” (1st Gen): '+v.value+(f.value==='none'?', no frame':', with a '+f.value+' frame')+'. Is it available?';
     var ok=false;
-    try{ok=!!(navigator.clipboard&&navigator.clipboard.writeText);if(ok)navigator.clipboard.writeText(msg).then(function(){note.textContent='Message copied. Paste it into the chat and press send.';},function(){note.textContent='Copy and send this message: '+msg;});}catch(e){ok=false;}
+    try{ok=!!(navigator.clipboard&&navigator.clipboard.writeText);if(ok)navigator.clipboard.writeText(msg).then(function(){note.textContent='Message copied. Paste it into the chat and press send.';},function(){note.textContent='Copy and send this message: '+msg;});}catch(x){ok=false;}
     if(!ok)note.textContent='Copy and send this message: '+msg;
   });
+
+  var FRAME_PRICE=200,SHIPPING_FEE=100,ENDPOINT='https://script.google.com/macros/s/AKfycbzqqtnPzsUmGq1oMuOK6RGwL-AQVNB-7pJ2RLtfuE0zULspqI8YXUlFM1sqMIzDmzsG/exec'; /* set ENDPOINT to your Apps Script web app URL; keep FRAME_PRICE and SHIPPING_FEE the same as in Code.gs */
+  var CAT={'wind-in-the-night':{title:'Wind in the Night',v:{orig:['Original painting',150],p20:['Print, 20 × 30 cm',70],p40:['Print, 40 × 60 cm',120]}}};
+  function $(id){return document.getElementById(id);}
+  var cdlg=$('cdlg'),cart=[];
+  try{cart=JSON.parse(localStorage.getItem('hg-cart')||'[]').filter(function(i){return CAT[i.art]&&CAT[i.art].v[i.ver];});}catch(x){cart=[];}
+  function show(v){['v-cart','v-form','v-done'].forEach(function(id){$(id).hidden=id!==v;});}
+  function totals(){var sub=0,fr=0,pend=[];cart.forEach(function(i){sub+=CAT[i.art].v[i.ver][1];if(i.frame==='black')fr++;});var t=sub;
+    if(fr){if(FRAME_PRICE===null)pend.push('frame fee');else t+=fr*FRAME_PRICE;}
+    if(SHIPPING_FEE===null)pend.push('shipping');else t+=SHIPPING_FEE;return {sub:sub,fr:fr,t:t,pend:pend};}
+  function totalsHtml(){var o=totals(),h='<div class="trow"><span>Items</span><b>'+o.sub+' EGP</b></div>';
+    if(o.fr)h+='<div class="trow"><span>Frames × '+o.fr+'</span><b>'+(FRAME_PRICE===null?'confirmed by message':o.fr*FRAME_PRICE+' EGP')+'</b></div>';
+    h+='<div class="trow"><span>Shipping (Egypt)</span><b>'+(SHIPPING_FEE===null?'confirmed by message':SHIPPING_FEE+' EGP')+'</b></div>';
+    return h+'<div class="trow tot"><span>Total</span><b>'+o.t+' EGP'+(o.pend.length?' + '+o.pend.join(' and '):'')+'</b></div>';}
+  function render(){$('cc').textContent=cart.length;
+    $('cl').innerHTML=cart.length?cart.map(function(i,n){var c=CAT[i.art],v=c.v[i.ver];return '<div class="line"><div><b>'+c.title+'</b><br><small>'+v[0]+' · '+(i.frame==='black'?'black frame':'no frame')+'</small></div><span>'+v[1]+' EGP</span><button type="button" class="rm" data-n="'+n+'" aria-label="Remove item">×</button></div>';}).join(''):'<p>Your cart is empty.</p>';
+    $('ct').innerHTML=cart.length?totalsHtml():'';$('ct2').innerHTML=totalsHtml();$('gocheck').disabled=!cart.length;}
+  function save(){try{localStorage.setItem('hg-cart',JSON.stringify(cart));}catch(x){}render();}
+  function openCart(v){show(v||'v-cart');render();cdlg.showModal();}
+  $('cartbtn').addEventListener('click',function(){openCart();});
+  $('cclose').addEventListener('click',function(){cdlg.close();});
+  $('keep').addEventListener('click',function(){cdlg.close();});
+  $('dclose').addEventListener('click',function(){cdlg.close();});
+  cdlg.addEventListener('click',function(e){if(e.target===cdlg)cdlg.close();});
+  $('cl').addEventListener('click',function(e){var n=e.target.getAttribute('data-n');if(n!==null){cart.splice(+n,1);save();}});
+  $('gocheck').addEventListener('click',function(){show('v-form');});
+  $('back').addEventListener('click',function(){show('v-cart');});
+  $('add').addEventListener('click',function(){var v=sel('ver'),f=sel('frm');
+    if(v.dataset.key==='orig'&&cart.some(function(i){return i.ver==='orig';})){note.textContent='The original is one of a kind and is already in your cart.';return;}
+    cart.push({art:'wind-in-the-night',ver:v.dataset.key,frame:f.value});save();dlg.close();openCart();});
+  $('v-form').addEventListener('submit',function(e){e.preventDefault();var f=e.target,st=$('fstat');if(!cart.length)return;
+    if(!ENDPOINT){st.textContent='Online ordering isn’t switched on yet. For now, please message us on Instagram @hid.den_gallery.';return;}
+    var fd=new FormData(f),id='HG-'+Date.now().toString(36).toUpperCase().slice(-6),btn=$('place');
+    var o={id:id,website:fd.get('website'),payment:fd.get('pay'),notes:fd.get('notes'),customer:{name:fd.get('name'),email:fd.get('email'),phone:fd.get('phone'),address:fd.get('address'),city:fd.get('city')},items:cart};
+    btn.disabled=true;st.textContent='Placing your order…';
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json();}).then(function(r){
+      if(!r.ok)throw 0;cart=[];save();f.reset();st.textContent='';
+      $('dtext').textContent='Your order '+id+' is in. A confirmation email is on its way to '+o.customer.email+' (check your spam folder too).';show('v-done');
+    }).catch(function(){st.textContent='Something went wrong. Please try again, or message us on Instagram @hid.den_gallery.';}).then(function(){btn.disabled=false;});
+  });
+  render();
 })();
 </script>
 </body>
