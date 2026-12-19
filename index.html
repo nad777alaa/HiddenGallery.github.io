@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Hidden Gallery</title>
 <meta name="description" content="Hidden Gallery: art made slowly, by hand, and with feeling. Original paintings and prints, and open for commissions.">
-<meta name="claude:search" content="Website for Hidden Gallery, a small painting business. It has a sunset-colored banner, a coming soon section for the paintings, an about section written by the artist, a commissions note and an email contact. Peach, pink, light blue and orange with black accents. Also known as an artist portfolio.">
+<meta name="claude:search" content="Website for Hidden Gallery, a small painting business in Egypt. It lists an original acrylic painting of a moonlit sea with prices in EGP, print sizes and an optional frame, plus an about section, a commissions note and an email contact. Peach, pink, light blue and orange with black accents. Also known as an artist portfolio or online art shop.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--wall);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
 a{color:inherit}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:28px 0}
 .logo{font:700 30px "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
@@ -35,10 +35,34 @@ nav a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var
 h1{font:700 clamp(56px,13vw,148px)/.95 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;margin:0 0 24px;max-width:8ch}
 .hero p{max-width:46ch;color:#111;margin:0;font-size:19px}
 h2{font:700 clamp(40px,7vw,68px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:0 0 32px}
+h3{font:700 clamp(34px,5vw,52px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:8px 0 6px}
+h4{font:700 15px "Instrument Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em;margin:26px 0 8px;color:var(--muted)}
 section{padding:48px 0}
-.soon{background:linear-gradient(135deg,var(--peach),var(--pink) 60%,var(--blue));color:#111;border:2px solid #111;padding:64px 32px;text-align:center}
-.soon strong{display:block;font:700 clamp(36px,8vw,76px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin-bottom:12px}
-.soon p{margin:0 auto;max-width:44ch}
+.piece{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;background:var(--paper);border:2px solid var(--ink);padding:32px}
+.stage{aspect-ratio:1/1;background:var(--peach);border:2px solid #111;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage img{width:100%;height:100%;object-fit:contain;display:block}
+.stage img.flat{width:auto;max-width:78%;height:88%;box-shadow:0 18px 30px -14px rgba(0,0,0,.55)}
+.thumbs{display:flex;gap:12px;margin-top:14px}
+.thumbs button{padding:0;border:2px solid var(--line);background:var(--peach);width:76px;height:76px;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.thumbs button[aria-pressed="true"]{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs img.flat{width:auto;height:84%;object-fit:contain}
+.cap{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.tag{display:inline-block;background:var(--blue);color:#111;border:2px solid #111;border-radius:99px;padding:0 12px;font-size:14px;font-weight:500}
+.tag.gen{background:var(--pink)}
+.meta{margin:0 0 10px;color:var(--muted)}
+.price{display:inline-block;background:var(--orange);color:#111;font-weight:500;font-size:22px;padding:2px 16px;border-radius:99px}
+.opts{list-style:none;margin:0;padding:0}
+.opts li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.opts b{font-weight:500}
+.frames{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0;padding:0;list-style:none}
+.frames li{border:2px solid var(--ink);border-radius:99px;padding:2px 14px;font-size:15px}
+.frames li.off{border-color:var(--line);color:var(--muted);border-style:dashed}
+.piece p{margin:0 0 8px}
+.btn{display:inline-block;margin-top:24px;background:#111;color:#FFE9DC;text-decoration:none;font-weight:500;padding:12px 24px;border-radius:99px;border:2px solid #111}
+.btn:hover{background:var(--orange);color:#111}
+.small{font-size:15px;color:var(--muted);margin-top:16px !important}
+.more{margin:28px 0 0;color:var(--muted);text-align:center}
 .about{border-top:1px solid var(--line)}
 .about p{max-width:62ch;margin:0 0 18px}
 .commission{background:var(--paper);border:2px solid var(--ink);padding:40px 32px}
@@ -46,8 +70,10 @@ section{padding:48px 0}
 .commission p{max-width:56ch;margin:0 0 12px}
 .contact{border-top:1px solid var(--line)}
 .contact a{font:700 clamp(24px,5vw,48px) "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:6px;text-underline-offset:6px;overflow-wrap:anywhere}
+.contact .ig{margin-top:20px}
+.contact .ig a{font:500 19px "Instrument Sans",sans-serif;text-decoration-thickness:3px;text-underline-offset:4px}
 footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
-@media (max-width:700px){.hero{padding:48px 22px}.soon{padding:48px 20px}.commission{padding:28px 20px}}
+@media (max-width:800px){.piece{grid-template-columns:1fr;gap:28px;padding:20px}.hero{padding:48px 22px}.commission{padding:28px 20px}}
 </style>
 </head>
 <body>
@@ -64,10 +90,35 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
 
   <section id="work">
     <h2>Work</h2>
-    <div class="soon">
-      <strong>Coming soon</strong>
-      <p>The first paintings are being photographed and will be hung here shortly. Check back soon.</p>
-    </div>
+    <article class="piece">
+      <div>
+        <div class="stage"><img id="main" class="flat" src="images/1st-gen.jpg" alt="Wind in the Night: a moonlit sea at night, waves rolling toward a dark rocky shore under a cloudy sky"></div>
+        <div class="thumbs" role="group" aria-label="Choose a view">
+          <button type="button" aria-pressed="true" data-cap="The painting" data-flat="1" aria-label="The painting"><img class="flat" src="images/1st-gen.jpg" alt=""></button>
+          <button type="button" aria-pressed="false" data-cap="In a room (preview)" aria-label="In a room, preview 1"><img src="images/1st-gen-room-1.jpg" alt=""></button>
+          <button type="button" aria-pressed="false" data-cap="In a room (preview)" aria-label="In a room, preview 2"><img src="images/1st-gen-room-2.jpg" alt=""></button>
+        </div>
+        <p class="cap" id="cap">The painting</p>
+      </div>
+      <div>
+        <span class="tag">Available</span> <span class="tag gen">1st Gen</span>
+        <h3>Wind in the Night</h3>
+        <p class="meta">Acrylic on canvas · 20 × 30 cm</p>
+        <span class="price">150 EGP</span>
+        <h4>Prints</h4>
+        <ul class="opts">
+          <li><span>20 × 30 cm print</span><b>70 EGP</b></li>
+          <li><span>40 × 60 cm print</span><b>120 EGP</b></li>
+        </ul>
+        <h4>Optional thin frame</h4>
+        <ul class="frames"><li>Black</li><li class="off">White, soon</li><li class="off">Wood, soon</li></ul>
+        <p class="small">Frames are available in black right now and cost extra.</p>
+        <a class="btn" id="dm" href="https://ig.me/m/hid.den_gallery" target="_blank" rel="noopener">Ask about this painting on Instagram</a>
+        <p class="small" id="dmnote" aria-live="polite"></p>
+        <p class="small">More photos of every painting in real life are on our Instagram page, <a href="https://www.instagram.com/hid.den_gallery/" target="_blank" rel="noopener">@hid.den_gallery</a>.</p>
+      </div>
+    </article>
+    <p class="more">More paintings coming soon.</p>
   </section>
 
   <section class="about" id="about">
@@ -89,9 +140,31 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
     <h2>Contact</h2>
     <p>For questions, prints or commissions, write to</p>
     <a href="mailto:naddesignsegy@gmail.com">naddesignsegy@gmail.com</a>
+    <p class="ig">Or find us on Instagram: <a href="https://www.instagram.com/hid.den_gallery/" target="_blank" rel="noopener">@hid.den_gallery</a></p>
   </section>
 
   <footer>© 2026 Hidden Gallery</footer>
 </div>
+<script>
+(function(){
+  var main=document.getElementById('main'),cap=document.getElementById('cap');
+  var btns=document.querySelectorAll('.thumbs button');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      main.src=b.querySelector('img').src;
+      main.className=b.dataset.flat?'flat':'';
+      cap.textContent=b.dataset.cap;
+      btns.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});
+    });
+  });
+  var dm=document.getElementById('dm'),note=document.getElementById('dmnote');
+  var msg='Hi Hidden Gallery! I’m interested in “Wind in the Night” (1st Gen). Is it still available?';
+  dm.addEventListener('click',function(){
+    var ok=false;
+    try{ok=!!(navigator.clipboard&&navigator.clipboard.writeText);if(ok)navigator.clipboard.writeText(msg).then(function(){note.textContent='Message copied. Paste it into the chat and press send.';},function(){note.textContent='Copy and send this message: '+msg;});}catch(e){ok=false;}
+    if(!ok)note.textContent='Copy and send this message: '+msg;
+  });
+})();
+</script>
 </body>
 </html>
