@@ -205,7 +205,7 @@ footer{text-align:center}
           <label class="f">Deadline or occasion (optional)<input name="deadline" placeholder="For example: a birthday on 3 March"></label>
           <label class="f">Reference photos or inspiration (optional)<input name="refs" placeholder="A link (Google Drive, Instagram, Pinterest…)"></label>
           <label class="f">Budget in EGP (optional)<input name="budget" inputmode="numeric"></label>
-          <p class="small">You can also send photos to me on Instagram, @hid.den_gallery, after you submit.</p>
+          <p class="small">You can also send photos to me on Instagram, @hidden_gallery.eg, after you submit.</p>
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="small" id="comstat" aria-live="polite"></p>
           <div class="actions"><button type="button" class="btn alt" id="comcancel">Cancel</button><button type="submit" class="btn" id="comsend">Send request</button></div>
@@ -219,7 +219,7 @@ footer{text-align:center}
     <h2>Contact</h2>
     <p>For questions, prints or commissions, write to</p>
     <a href="mailto:naddesignsegy@gmail.com">naddesignsegy@gmail.com</a>
-    <p class="ig">Or find us on Instagram: <a href="https://www.instagram.com/hid.den_gallery/" target="_blank" rel="noopener">@hid.den_gallery</a></p>
+    <p class="ig">Or find us on Instagram: <a href="https://www.instagram.com/hidden_gallery.eg/" target="_blank" rel="noopener">@hidden_gallery.eg</a></p>
   </section>
 
   <footer><div class="mlogo" role="img" aria-label="Hidden Gallery"></div>© 2026 Hidden Gallery</footer>
@@ -271,8 +271,8 @@ footer{text-align:center}
     '<div><span class="tag">'+p.status+'</span> <span class="tag gen">'+p.gen+'</span><h3 id="dtitle">'+p.title+'</h3><p class="meta">'+p.medium+' · '+p.size+'</p>'+
     '<fieldset class="opt"><legend>What would you like?</legend>'+vs+'</fieldset><fieldset class="opt"><legend>Thin frame (+'+p.fp+' EGP)</legend>'+fr+'</fieldset>'+
     '<p class="total"><span class="price" id="pp"></span> <small id="fnote"></small></p>'+
-    '<div class="actions"><button type="button" class="btn" id="add">Add to cart</button><a class="btn alt" id="dm" href="https://ig.me/m/hid.den_gallery" target="_blank" rel="noopener">Ask on Instagram</a></div><p class="small" id="dmnote" aria-live="polite"></p>'+
-    '<p class="small">More photos of every painting in real life are on our Instagram page, <a href="https://www.instagram.com/hid.den_gallery/" target="_blank" rel="noopener">@hid.den_gallery</a>.</p></div>';
+    '<div class="actions"><button type="button" class="btn" id="add">Add to cart</button><a class="btn alt" id="dm" href="https://ig.me/m/hidden_gallery.eg" target="_blank" rel="noopener">Ask on Instagram</a></div><p class="small" id="dmnote" aria-live="polite"></p>'+
+    '<p class="small">More photos of every painting in real life are on our Instagram page, <a href="https://www.instagram.com/hidden_gallery.eg/" target="_blank" rel="noopener">@hidden_gallery.eg</a>.</p></div>';
     update();}
   $('grid').addEventListener('click',function(e){var c=e.target.closest('.card');if(c){build(prod(c.getAttribute('data-id')));dlg.showModal();}});
   $('close').addEventListener('click',function(){dlg.close();});
@@ -313,14 +313,14 @@ footer{text-align:center}
   $('gocheck').addEventListener('click',function(){show('v-form');});
   $('back').addEventListener('click',function(){show('v-cart');});
   $('v-form').addEventListener('submit',function(e){e.preventDefault();var f=e.target,st=$('fstat');if(!cart.length)return;
-    if(!ENDPOINT){st.textContent='Online ordering isn’t switched on yet. For now, please message us on Instagram @hid.den_gallery.';return;}
+    if(!ENDPOINT){st.textContent='Online ordering isn’t switched on yet. For now, please message us on Instagram @hidden_gallery.eg.';return;}
     var fd=new FormData(f),id='HG-'+Date.now().toString(36).toUpperCase().slice(-6),btn=$('place');
     var o={id:id,website:fd.get('website'),payment:fd.get('pay'),notes:fd.get('notes'),customer:{name:fd.get('name'),email:fd.get('email'),phone:fd.get('phone'),address:fd.get('address'),city:fd.get('city')},items:cart};
     btn.disabled=true;st.textContent='Placing your order…';
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json();}).then(function(r){
       if(!r.ok)throw 0;cart=[];save();f.reset();st.textContent='';
       $('dtext').textContent='Your order '+id+' is in. A confirmation email is on its way to '+o.customer.email+' (check your spam folder too).';show('v-done');
-    }).catch(function(){st.textContent='Something went wrong. Please try again, or message us on Instagram @hid.den_gallery.';}).then(function(){btn.disabled=false;});
+    }).catch(function(){st.textContent='Something went wrong. Please try again, or message us on Instagram @hidden_gallery.eg.';}).then(function(){btn.disabled=false;});
   });
   /* ---- commission form */
   var comdlg=$('comdlg');
@@ -328,14 +328,14 @@ footer{text-align:center}
   ['comclose','comcancel','comdclose'].forEach(function(id){$(id).addEventListener('click',function(){comdlg.close();});});
   comdlg.addEventListener('click',function(e){if(e.target===comdlg)comdlg.close();});
   $('comform').addEventListener('submit',function(e){e.preventDefault();var f=e.target,st=$('comstat');
-    if(!ENDPOINT){st.textContent='Commission requests aren’t switched on yet. For now, please message us on Instagram @hid.den_gallery.';return;}
+    if(!ENDPOINT){st.textContent='Commission requests aren’t switched on yet. For now, please message us on Instagram @hidden_gallery.eg.';return;}
     var fd=new FormData(f),id='HGC-'+Date.now().toString(36).toUpperCase().slice(-6),btn=$('comsend');
     var o={type:'commission',id:id,website:fd.get('website'),customer:{name:fd.get('name'),email:fd.get('email'),phone:fd.get('phone'),city:fd.get('city')},request:{idea:fd.get('idea'),size:fd.get('size'),frame:fd.get('frame'),deadline:fd.get('deadline'),refs:fd.get('refs'),budget:fd.get('budget')}};
     btn.disabled=true;st.textContent='Sending…';
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json();}).then(function(r){
       if(!r.ok)throw 0;f.reset();f.hidden=true;st.textContent='';
       $('comdtext').textContent='Your request '+id+' is in. A confirmation email is on its way to '+o.customer.email+' (check your spam folder too). I’ll get back to you with a price and a timeline.';$('comdone').hidden=false;
-    }).catch(function(){st.textContent='Something went wrong. Please try again, or message us on Instagram @hid.den_gallery.';}).then(function(){btn.disabled=false;});
+    }).catch(function(){st.textContent='Something went wrong. Please try again, or message us on Instagram @hidden_gallery.eg.';}).then(function(){btn.disabled=false;});
   });
   render();
 })();
